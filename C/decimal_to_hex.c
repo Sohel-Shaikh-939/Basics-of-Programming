@@ -46,6 +46,7 @@
         {
             int rem = num % 16;
 
+            //  incase if remainder is > than 9 then we need to map it to the alphabets from A-F
             if(rem > 9) {
                 result[ptr++] = hex(rem);
             } else {

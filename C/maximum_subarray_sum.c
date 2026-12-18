@@ -1,6 +1,7 @@
 
 #include <stdio.h>
 
+//  here we are usning nested loop to find all possible array and their sum
 int maxSubarraySum(int arr[], int n)
 {
 
@@ -8,12 +9,10 @@ int maxSubarraySum(int arr[], int n)
 
     for (int i = 0; i < n; i++)
     {
-
         int currentSum = 0;
 
         for (int j = i; j < n; j++)
         {
-
             currentSum += arr[j];
 
             if (currentSum > maxSum)

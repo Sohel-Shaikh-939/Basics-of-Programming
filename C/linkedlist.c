@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+//  we have used structure for node structure
 struct Node
 {
     int data;
@@ -52,6 +53,7 @@ void display(struct Node *head)
     printf("NULL\n");
 }
 
+// we have used three pointers technique to reverse the LL
 struct Node *reverse(struct Node *head)
 {
     struct Node *prev = NULL;

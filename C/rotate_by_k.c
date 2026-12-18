@@ -16,7 +16,10 @@ void reverse(int arr[], int start, int end)
 
 void rotate(int arr[], int n, int k)
 {
-
+    /*
+        after certain number of rotations array comes to its original state again,
+        so we are removing those unnecessary rotations by doing k % n
+    */
     k = k % n;
 
     reverse(arr, 0, n - 1);

@@ -2,7 +2,7 @@
 #include <math.h>
 
 int isPrime(int num) {
-
+    // using mathematical property that number can be divided till its sqrt so dont need to check rest of the numbers 
     for(int i = 2; i * i < num; i++) {
         if(num % i == 0) return 0;
     }

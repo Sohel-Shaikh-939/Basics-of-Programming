@@ -18,8 +18,11 @@ int numberOfDigits(int num) {
 int isArmstrong(int num) {
 
     int res = 0, tmp = num;
+
+    // finding number of digits first 
     int pwr = numberOfDigits(num);
 
+    //  here we are one digit at a time and calculating its power
     while(num != 0) {
         int rem = num % 10;
         res += pow(rem, pwr);

@@ -12,6 +12,7 @@ int main()
         return 1;
     }
 
+    // we are using two stacks over here so that we can track the brackets as well as their line numbers
     char brackets[1000];
     int lines[1000];
 
@@ -19,15 +20,17 @@ int main()
     int line = 1;
     char ch;
 
+    // here we are reading the file of the c program character by character
     while ((ch = fgetc(fp)) != EOF)
     {
-
+        // condition for checking new line so that we can count number of lines 
         if (ch == '\n')
         {
             line++;
             continue;
         }
 
+        
         if (ch == '(' || ch == '{' || ch == '[')
         {
             top++;
@@ -65,6 +68,8 @@ int main()
         }
     }
 
+
+    // checking if any extra bracket is remaining there in stack
     if (top != -1)
     {
         printf("Missing closing bracket for '%c' at line %d\n",
