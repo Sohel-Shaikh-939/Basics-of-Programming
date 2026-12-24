@@ -46,6 +46,22 @@ void inorder(Node * root) {
     }
 }
 
+void preorder(Node * root) {
+    if(root != NULL) {
+        printf("%d ", root -> data);
+        inorder(root -> left);
+        inorder(root -> right);
+    }
+}
+
+void postorder(Node * root) {
+    if(root != NULL) {
+        inorder(root -> left);
+        inorder(root -> right);
+        printf("%d ", root -> data);
+    }
+}
+
 Node * createBinaryTree() {
     int n, value;
 
@@ -104,16 +120,40 @@ void inorderArrayBST(int arrTree[], int currNodeIndex, int capacity) {
     }
 }
 
+void preorderArrayBST(int arrTree[], int currNodeIndex, int capacity) {
+    if(currNodeIndex < capacity && arrTree[currNodeIndex] != -1) {
+        printf("%d ", arrTree[currNodeIndex]);
+        inorderArrayBST(arrTree, currNodeIndex * 2 + 1, capacity);
+        inorderArrayBST(arrTree, currNodeIndex * 2 + 2, capacity);
+    }
+}
+
+void postorderArrayBST(int arrTree[], int currNodeIndex, int capacity) {
+    if(currNodeIndex < capacity && arrTree[currNodeIndex] != -1) {
+        inorderArrayBST(arrTree, currNodeIndex * 2 + 1, capacity);
+        inorderArrayBST(arrTree, currNodeIndex * 2 + 2, capacity);
+        printf("%d ", arrTree[currNodeIndex]);
+    }
+}
+
 int main() {
     int arrTree[1000];
     int n = sizeof(arrTree) / sizeof(arrTree[0]);
-    // Node * root = createBinaryTree();
-    // inorder(root);
+    
     for (int i = 0; i < n; i++) {
         arrTree[i] = -1;
     }
+
+    Node *root = createBinaryTree();
     
+    inorder(root);
+    preorder(root);
+    postorder(root);
+
     createArrayBST(arrTree, n);
     inorderArrayBST(arrTree, 0, n);
+    preorderArrayBST(arrTree, 0, n);
+    postorderArrayBST(arrTree, 0, n);
+
     return 0;
 }
